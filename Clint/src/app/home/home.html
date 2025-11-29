@@ -1,0 +1,48 @@
+
+<div class="container-fluid py-4">
+  <div class="row">
+
+    <aside class="col-md-3 mb-4 d-none d-md-block">
+      <div class="card shadow-sm">
+        <div class="card-header">
+          Categories
+        </div>
+        <ul class="list-group list-group-flush">
+          <li
+            class="list-group-item"
+            *ngFor="let cat of categories" [routerLink]="['/']" [queryParams]="{ category: cat.name }"  >
+            {{ cat.name }}
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="col-md-9">
+      <div class="row gy-4">
+        <div class="col-6 col-sm-4 col-md-4 col-lg-3" *ngFor="let product of products"  >
+          <div class="card h-100 shadow-sm product-card"   >
+            <div class="ratio ratio-4x3" >
+              <img
+                [src]="product.avatar"
+                [alt]="product.title"
+                class="card-img-top object-fit-cover"
+                (click)="ShowDetails(product._id)"
+              />
+            </div>
+            <div class="card-body text-center">
+              <h5 class="card-title">{{ product.title }}</h5>
+              <p class="text-success fw-bold">EGP {{ product.price }}</p>
+              <button class="btn btn-primary btn-sm">
+                Add to Cart
+              </button>
+              <i class="fa-solid fa-heart"></i>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+  </div>
+</div>
+

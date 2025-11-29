@@ -1,0 +1,157 @@
+@import '../../_variables.scss';
+
+/* NAVBAR BASE */
+.navbar {
+  background-color: $bg-dark !important;
+
+  .navbar-brand {
+    color: $secondary-color !important;
+    font-weight: bold;
+    font-size: 1.4rem;
+
+    &:hover {
+      color: lighten($secondary-color, 10%) !important;
+    }
+  }
+
+  .nav-link {
+    color: white !important;
+
+    &:hover {
+      color: $secondary-color !important;
+    }
+  }
+}
+
+/* SEARCH BAR */
+.search-box {
+  width: 260px;
+
+  .search-input {
+    border-radius: 8px;
+    padding: 6px 12px;
+  }
+
+  .btn-search {
+    background-color: $primary-color;
+    color: white;
+    border-radius: 8px;
+    border: none;
+
+    &:hover {
+      background-color: darken($primary-color, 10%);
+    }
+  }
+}
+
+/* DROPDOWN BUTTON - بدون بوردر وبدون السهم */
+.dropdown-btn {
+  background: transparent;
+  color: $secondary-color;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.dropdown-toggle::after {
+  display: none !important;
+}
+
+/* تحسين شكل كل الدروب داون */
+.dropdown-menu-dark {
+  background-color: #2c2c2c; // خلفية غامقة أفتح شويه
+  border-radius: 0.5rem;
+  min-width: 220px;
+  padding: 0.5rem 0;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  color: #f1f1f1;
+  transition: all 0.2s ease;
+
+  i {
+    margin-right: 8px;
+    color: #ccc;
+    font-size: 0.9rem;
+  }
+
+  &:hover {
+    background-color: #444;
+    color: $secondary-color;
+    i {
+      color: $secondary-color;
+    }
+  }
+}
+
+/* CART BADGE داخل الدروب داون */
+.dropdown-item .badge {
+  font-size: 0.7rem;
+  margin-left: auto;
+}
+
+/* OFFCANVAS */
+.offcanvas {
+  background-color: $bg-dark;
+
+  .nav-link {
+    color: white !important;
+
+    &:hover {
+      color: $secondary-color !important;
+    }
+  }
+
+  .dropdown-menu {
+    background-color: #2c2c2c;
+    border-radius: 0.5rem;
+
+    .dropdown-item {
+      color: white;
+
+      &:hover {
+        background-color: #444;
+        color: $secondary-color;
+      }
+    }
+  }
+
+  .account-section {
+    h6 {
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+
+    .btn-outline-light {
+      border-color: $secondary-color;
+      color: $secondary-color;
+
+      &:hover {
+        background-color: $secondary-color;
+        color: $bg-dark;
+      }
+    }
+
+    .btn-primary {
+      background-color: $primary-color;
+      border-color: $primary-color;
+
+      &:hover {
+        background-color: darken($primary-color, 10%);
+      }
+    }
+  }
+}
+
+// .hello {
+//   color: #f39c12; /* اللون اللي تحبه */
+//   font-weight: bold; /* لو عايز يظهر بشكل بارز */
+// }

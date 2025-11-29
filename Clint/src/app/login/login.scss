@@ -1,0 +1,93 @@
+@import '../../_variables.scss';
+
+.login-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(
+    120deg,
+    #1b262c,
+    #1c2831,
+    #1d2f36,
+    #1f3740,
+    #203f49,
+    #0f4c75,
+    #15608d,
+    #1972a3,
+    #1e85b8,
+    #2899cc,
+    #3ba0cf,
+    #44b8e5,
+    #50d0f2,
+    #ffd166,
+    #ffe07f,
+    #fff099,
+    #fff8b2,
+    #ffffcc,
+  );
+  background-size: 400% 400%;
+  animation: gradientMove 25s linear infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+
+  100% { background-position: 0% 50%; }
+}
+
+
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 15px;
+  background: #fff;
+
+  h3 {
+    font-weight: bold;
+    color: #1b262c;
+  }
+
+  .form-control {
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    border: 1px solid #ddd;
+    transition: all 0.2s ease;
+
+    &:focus {
+      border-color: #3282b8;
+      box-shadow: 0 0 5px rgba(50, 130, 184, 0.4);
+    }
+  }
+
+  .btn-primary {
+    border-radius: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    background-color: #3282b8;
+    transition: background 0.3s ease;
+
+    &:hover {
+      background-color: darken(#3282b8, 10%);
+    }
+  }
+
+  a {
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: #0f4c75;
+    }
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}

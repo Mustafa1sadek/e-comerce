@@ -1,0 +1,122 @@
+
+
+<nav class="navbar navbar-expand-md navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="#">Olyra</a>
+
+    <!-- Mobile Button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#mainMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+      </ul>
+
+      <!-- SEARCH BAR -->
+      <div class="search-box d-flex align-items-center me-3 d-none d-md-flex">
+        <input class="form-control search-input" type="search" placeholder="Search">
+        <button class="btn btn-search ms-2">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </div>
+
+      <!-- USER DROPDOWN -->
+      <div class="dropdown">
+
+        <!-- Not Logged In -->
+        <button *ngIf="!isUser" class="btn dropdown-btn" type="button" data-bs-toggle="dropdown">
+          Account
+        </button>
+        <ul *ngIf="!isUser" class="dropdown-menu dropdown-menu-end dropdown-menu-dark">
+          <li><a class="dropdown-item" [routerLink]="['/login']">Login</a></li>
+          <li><a class="dropdown-item" [routerLink]="['/register']">Sign Up</a></li>
+        </ul>
+
+        <!-- Logged In -->
+        <button *ngIf="isUser && dataOfUser.fullName " class="btn dropdown-btn" type="button" data-bs-toggle="dropdown">
+          Hello {{ dataOfUser.fullName }}
+        </button>
+        <ul *ngIf="isUser" class="dropdown-menu dropdown-menu-end dropdown-menu-dark">
+          <li *ngIf="dataOfUser.role === 'USER'">
+            <a class="dropdown-item" [routerLink]="['/admin/dashboard']">Admin Dashboard</a>
+          </li>
+          <li>
+            <a class="dropdown-item" [routerLink]="['/cart']">Cart</a>
+          </li>
+          <li>
+            <button class="dropdown-item" (click)="logOut()">Logout</button>
+          </li>
+        </ul>
+
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+<!-- OFFCANVAS MENU -->
+<div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="mainMenu">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Menu</h5>
+    <span *ngIf="isUser && dataOfUser.fullName " class="btn dropdown-btn"  data-bs-dismiss="offcanvas">
+          Hello {{ dataOfUser.fullName }}
+        </span>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+
+  <div class="offcanvas-body">
+
+    <!-- SEARCH (mobile) -->
+    <div class="search-box d-flex mb-4 d-md-none">
+      <input class="form-control search-input" type="search" placeholder="Search">
+      <button class="btn btn-search ms-2">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </div>
+
+    <ul class="navbar-nav">
+      <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+      <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+
+      <!-- CART / ADMIN DASHBOARD (mobile) -->
+      <li class="nav-item" *ngIf="isUser">
+        <a class="nav-link" [routerLink]="['/cart']">Cart</a>
+      </li>
+      <li class="nav-item" *ngIf="isUser && dataOfUser.role === 'USER'">
+        <a class="nav-link" [routerLink]="['/admin/dashboard']">Admin Dashboard</a>
+      </li>
+
+      <!-- Categories -->
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="offcanvasCategories" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+          Categories
+        </a>
+        <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="offcanvasCategories">
+          <li *ngFor="let cat of categories">
+            <a class="dropdown-item" [routerLink]="['/']" [queryParams]="{ category: cat.name }">
+              {{ cat.name }}
+            </a>
+          </li>
+        </ul>
+      </li>
+
+    </ul>
+
+    <hr class="my-4"/>
+
+    <!-- Account Section -->
+    <div class="account-section">
+      <h6 class="text-uppercase text-secondary mb-3">Account</h6>
+
+      <a *ngIf="!isUser" [routerLink]="['/login']" class="btn btn-outline-light w-100 mb-2">Login</a>
+      <a *ngIf="!isUser" [routerLink]="['/register']" class="btn btn-primary w-100">Sign Up</a>
+
+      <a *ngIf="isUser" class="btn btn-primary w-100" (click)="logOut()">Logout</a>
+    </div>
+  </div>
+</div>
+
+

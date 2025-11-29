@@ -1,0 +1,66 @@
+<div class="login-wrapper d-flex justify-content-center align-items-center">
+  <div class="card login-card shadow-lg">
+    <div class="card-body p-5">
+      <h3 class="text-center mb-4">Create Account</h3>
+      <p class="text-center text-muted mb-4">Sign up to get started</p>
+
+      <!-- [formGroup]="signupForm" (ngSubmit)="submitSignup()" -->
+      <form [formGroup]="signupForm" (ngSubmit)="submitSignup()" >
+        <div class="mb-3">
+          <label for="name" class="form-label">Full Name</label>
+          <input
+            type="text"
+            id="name"
+            class="form-control"
+            placeholder="Enter your full name"
+            formControlName="fullName"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label">Email address</label>
+          <input
+            type="email"
+            id="email"
+            class="form-control"
+            placeholder="Enter your email"
+            formControlName="email"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input
+            type="password"
+            id="password"
+            class="form-control"
+            placeholder="Create a password"
+            formControlName="password"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="confirmPassword" class="form-label">Confirm Password</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            class="form-control"
+            placeholder="Confirm your password"
+            formControlName="confirmPassword"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 py-2">Sign Up</button>
+      </form>
+
+      <p class="text-center mt-4 mb-0">
+        Already have an account?
+        <a href="/login" class="text-primary fw-bold">Login</a>
+      </p>
+    </div>
+  </div>
+</div>

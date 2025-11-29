@@ -1,0 +1,27 @@
+
+<div class="container py-5">
+  <div class="row g-5 align-items-start">
+
+    <!-- صورة المنتج -->
+    <div class="col-md-6">
+      <div class="product-image-wrapper">
+        <img [src]="product.avatar"
+            alt="{{product.title}}"
+            class="product-image" />
+      </div>
+    </div>
+
+    <!-- تفاصيل المنتج -->
+    <div class="col-md-6">
+      <h2 class="mb-3 fw-bold">{{ product.title }}</h2>
+      <p class="text-muted fs-5 mb-4">{{ product.description }}</p>
+      <h3 class="text-success fw-bold mb-4">EGP {{ product.price }}</h3>
+
+      <button class="btn btn-lg btn-primary px-5 shadow-sm">
+        <i class="bi bi-cart-plus me-2"></i> Add to Cart
+      </button>
+    </div>
+
+  </div>
+</div>
+
